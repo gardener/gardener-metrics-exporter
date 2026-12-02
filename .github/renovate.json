@@ -1,5 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["helpers:pinGitHubActionDigests"],
+  "extends": ["github>gardener/ci-infra//config/renovate/recommended.json5"],
   "enabledManagers": ["github-actions"]
 }
