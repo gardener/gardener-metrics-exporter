@@ -13,7 +13,7 @@ on:
 
 jobs:
   prepare:
-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+    uses: gardener/cc-utils/.github/workflows/prepare.yaml@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
     with:
       mode: ${{ inputs.mode }}
     permissions:
@@ -28,7 +28,7 @@ jobs:
       packages: write
       id-token: write
     secrets: inherit
-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
     strategy:
       matrix:
         args:
@@ -49,7 +49,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+      - uses: gardener/cc-utils/.github/actions/trusted-checkout@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
       - uses: actions/setup-go@v5
         with:
           go-version: '1.24'
@@ -62,7 +62,7 @@ jobs:
 
           tar czf /tmp/blobs.d/check-log.tar.gz -C /tmp/blobs.d check-log.txt
       - name: add-reports-to-component-descriptor
-        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
         with:
           blobs-directory: /tmp/blobs.d
           ocm-resources: |
@@ -76,7 +76,7 @@ jobs:
                   value:
                     - test
   sast-lint:
-    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
     permissions:
       contents: read
     with:
