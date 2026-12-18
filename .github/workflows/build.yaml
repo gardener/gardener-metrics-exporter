@@ -81,4 +81,5 @@ jobs:
       contents: read
     with:
       linter: gosec
+      go-version-file: go.mod
       run: .ci/sast --gosec-report yes
